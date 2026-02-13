@@ -1,0 +1,223 @@
+/* Importamos fuentes elegantes de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&family=Cinzel:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    overflow: hidden; /* Evita scroll */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ESTILOS DE PANTALLAS --- */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Ocultas por defecto */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+    z-index: 10;
+}
+
+/* --- PANTALLA 1: INGRESO DE DATOS --- */
+h1 {
+    font-family: 'Cinzel', serif;
+    color: #ff4d6d;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+    text-align: center;
+}
+
+input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #555;
+    color: white;
+    font-size: 1.2rem;
+    padding: 10px;
+    margin: 15px 0;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+    font-family: 'Montserrat', sans-serif;
+}
+
+input:focus {
+    border-color: #ff4d6d;
+    box-shadow: 0 5px 10px -5px rgba(255, 77, 109, 0.5);
+}
+
+button {
+    background: linear-gradient(45deg, #ff4d6d, #d62f4f);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+    transition: transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* --- PANTALLA 2: ESCÁNER DE HUELLA --- */
+h2 {
+    font-weight: 300;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #ccc;
+}
+
+#finger {
+    width: 100px;
+    height: 120px;
+    border: 2px solid rgba(255, 77, 109, 0.3);
+    border-radius: 40px;
+    position: relative;
+    cursor: pointer;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="white" opacity="0.2" viewBox="0 0 24 24"><path d="M12 2C13.5 2 15 2.5 16.2 3.4C16.5 3.6 16.6 4 16.4 4.3C16.2 4.6 15.8 4.7 15.5 4.5C14.5 3.8 13.3 3.5 12 3.5C9.5 3.5 7.3 4.8 6 6.9C5.8 7.2 5.4 7.3 5.1 7.1C4.8 6.9 4.7 6.5 4.9 6.2C6.4 3.7 9.1 2 12 2ZM17.8 8.1C18.9 9.3 19.5 10.8 19.5 12.5C19.5 12.9 19.2 13.2 18.8 13.2C18.4 13.2 18 12.9 18 12.5C18 11.2 17.5 10 16.7 9.1C16.4 8.8 16.4 8.4 16.7 8.1C17 7.8 17.5 7.8 17.8 8.1ZM4.2 10.5C4.2 10.1 4.5 9.8 4.9 9.8C6.1 9.8 7.2 10.2 8.1 10.9C8.4 11.1 8.5 11.6 8.2 11.9C8 12.2 7.5 12.3 7.2 12C6.6 11.5 5.8 11.2 4.9 11.2C4.5 11.2 4.2 10.9 4.2 10.5ZM12 5.5C13.8 5.5 15.5 6.2 16.8 7.4C17.1 7.7 17.1 8.2 16.8 8.5C16.5 8.8 16 8.8 15.7 8.5C14.7 7.6 13.4 7 12 7C10 7 8.2 8.1 7.2 9.7C7 10.1 6.5 10.2 6.2 10C5.9 9.8 5.8 9.3 6 9C7.3 6.9 9.5 5.5 12 5.5ZM19.2 16.5C19.2 16.9 18.9 17.2 18.5 17.2C17 17.2 15.6 16.6 14.5 15.5C14.2 15.2 14.2 14.7 14.5 14.4C14.8 14.1 15.3 14.1 15.6 14.4C16.9 15.7 18.7 16.4 20.5 16.1C20.9 16 21.2 16.3 21.3 16.7C21.4 17.1 21.1 17.4 20.7 17.5C19.7 17.7 19.2 17.2 19.2 16.5ZM9.5 13.2C9.5 13.6 9.2 14 8.8 14C7.5 14 6.3 14.6 5.5 15.6C5.2 15.9 4.7 15.9 4.4 15.6C4.1 15.3 4.1 14.8 4.4 14.5C5.5 13.2 7.1 12.5 8.8 12.5C9.2 12.5 9.5 12.8 9.5 13.2ZM12 18.5C11.6 18.5 11.2 18.2 11.2 17.8C11.2 16.3 11.9 14.9 13.1 14C13.4 13.7 13.9 13.7 14.2 14C14.5 14.3 14.5 14.8 14.2 15.1C13.3 15.8 12.8 16.8 12.8 17.8C12.8 18.2 12.4 18.5 12 18.5Z"/></svg>') no-repeat center;
+    background-size: 70%;
+    transition: 0.3s;
+}
+
+#finger:active {
+    border-color: #00ffcc;
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* Animación de la línea de escaneo */
+#finger::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #00ffcc;
+    box-shadow: 0 0 10px #00ffcc;
+    animation: scan 1.5s infinite linear;
+    display: none; /* Se muestra con JS */
+}
+
+#finger.scanning::after {
+    display: block;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    50% { top: 100%; }
+    100% { top: 0; }
+}
+
+/* --- PANTALLA 3: EL CERTIFICADO --- */
+#certificate {
+    background-color: #fffaf0; /* Color crema papel */
+    color: #333;
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+    border: 10px double #d4af37; /* Marco Dorado */
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    position: relative;
+    /* Patrón de fondo sutil */
+    background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 15px 15px;
+}
+
+#certificate h2 {
+    font-family: 'Cinzel', serif;
+    color: #111;
+    font-weight: 700;
+    border-bottom: 2px solid #d4af37;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+#certificate p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* Nombres en el certificado */
+#certName1, #certName2 {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin: 10px 0;
+}
+
+#signature {
+    margin-top: 20px;
+    border-bottom: 1px solid #aaa;
+}
+
+/* Sello de Validado */
+#stamp {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    border: 4px solid #c00;
+    color: #c00;
+    font-weight: bold;
+    font-size: 1.5rem;
+    padding: 5px 15px;
+    text-transform: uppercase;
+    transform: rotate(-15deg);
+    border-radius: 10px;
+    opacity: 0; /* JS lo hace aparecer */
+    animation: stampSlam 0.5s forwards 1s; /* Aparece 1 seg después */
+}
+
+@keyframes stampSlam {
+    0% { transform: scale(3) rotate(0deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-15deg); opacity: 0.8; }
+}
+
+/* Botones dentro del certificado */
+#certificate button {
+    margin: 10px 5px;
+    font-size: 0.8rem;
+    padding: 10px 20px;
+    box-shadow: none;
+    border: 1px solid #d4af37;
+    background: transparent;
+    color: #d4af37;
+}
+
+#certificate button:hover {
+    background: #d4af37;
+    color: white;
+}

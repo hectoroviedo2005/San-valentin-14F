@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Certificado de Amor</title>
+<link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c0d3b4d9f.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="stampSound">
+    <source src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_12b0c7443c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen active" id="screen1">
+    <h1>Certificado de Amor 💍</h1>
+
+    <input id="name1" placeholder="Tu nombre">
+    <input id="name2" placeholder="Nombre de tu pareja">
+
+    <button onclick="start()">Continuar</button>
+</div>
+
+<div class="screen" id="screen2">
+    <h2>Mantén presionado para validar huella</h2>
+    <div id="finger"></div>
+</div>
+
+<div class="screen" id="screen3">
+
+    <div id="certificate">
+
+        <h2>Certificado Oficial</h2>
+
+        <p>
+            Se certifica que
+            <span id="certName1"></span>
+            y
+            <span id="certName2"></span>
+            están oficialmente unidos ❤️
+        </p>
+
+        <p id="date"></p>
+
+        <canvas id="signature" width="250" height="100"></canvas>
+
+        <div id="stamp">VALIDADO</div>
+
+        <button onclick="downloadPDF()">Descargar PDF</button>
+        <button onclick="share()">Compartir WhatsApp</button>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
